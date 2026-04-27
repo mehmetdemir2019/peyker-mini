@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yer İzi Planlayıcı — Satellite Ground Track Planner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <h1>🛰️ Yer İzi Planlayıcı</h1>
+  <p class="hint">NORAD ID ile bir uydu seçin, yer istasyonu konumunu girin, tarih için geçişleri görün.</p>
+
+  <label>NORAD ID</label>
+  <div class="row">
+    <input id="sat-id" type="number" value="25544" min="1">
+    <button id="load-btn">Yükle</button>
+  </div>
+  <div id="sat-name" class="muted"></div>
+
+  <label>Yer İstasyonu</label>
+  <div class="grid3">
+    <input id="gs-lat" type="number" step="0.0001" value="39.8911" placeholder="enlem">
+    <input id="gs-lon" type="number" step="0.0001" value="32.7787" placeholder="boylam">
+    <input id="gs-alt" type="number" step="1" value="5" placeholder="m">
+  </div>
+
+  <label>Tarih</label>
+  <input id="date" type="date">
+
+  <div class="actions">
+    <button id="apply-btn">Uygula</button>
+    <button id="share-btn" class="secondary">🔗 Bağlantıyı kopyala</button>
+  </div>
+
+  <h3>Geçişler <small id="pass-count" class="muted"></small></h3>
+  <div id="passes"></div>
+
+  <footer>
+    <small>TLE: <a href="https://celestrak.org" target="_blank" rel="noopener">CelesTrak</a> · SGP4: <a href="https://github.com/shashwatak/satellite-js" target="_blank" rel="noopener">satellite.js</a></small>
+  </footer>
+</aside>
+
+<main id="map"></main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
